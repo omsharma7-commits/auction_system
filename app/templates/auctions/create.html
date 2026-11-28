@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card glass-card overflow-hidden">
+            <div class="auction-card-strip"></div>
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="auth-icon-badge">
+                        <i class="bi bi-plus-circle"></i>
+                    </div>
+                    <div>
+                        <h1 class="h4 fw-bold mb-1">Create New Auction</h1>
+                        <p class="text-muted small mb-0">
+                            Submit your item details below. Listings go live once approved by an administrator.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="createAuctionForm" method="post" action="{{ url_for('auctions.create_auction') }}" novalidate>
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <div class="mb-3">
+                        <label for="item_name" class="form-label fw-semibold">Item Name</label>
+                        <input type="text" class="form-control" id="item_name" name="item_name"
+                               value="{{ form_data.item_name }}" required minlength="3" maxlength="150"
+                               placeholder="e.g. Canon EOS M50 Mirrorless Camera">
+                        <div class="invalid-feedback">Item name must be 3-150 characters.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="category" class="form-label fw-semibold">Category</label>
+                        <select class="form-select" id="category" name="category" required>
+                            <option value="">Select a category...</option>
+                            {% for cat in categories %}
+                                <option value="{{ cat }}" {{ 'selected' if form_data.category == cat else '' }}>{{ cat }}</option>
+                            {% endfor %}
+                        </select>
+                        <div class="invalid-feedback">Please select a category.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label fw-semibold">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="4"
+                                  required minlength="10" placeholder="Describe item condition, accessories, and details...">{{ form_data.description }}</textarea>
+                        <div class="invalid-feedback">Description must be at least 10 characters.</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="starting_price" class="form-label fw-semibold">Starting Price (₹)</label>
+                            <input type="number" class="form-control" id="starting_price" name="starting_price"
+                                   value="{{ form_data.starting_price }}" step="0.01" min="1" required placeholder="e.g. 2500.00">
+                            <div class="invalid-feedback">Starting price must be greater than ₹0.</div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label for="duration_hours" class="form-label fw-semibold">Duration (Hours)</label>
+                            <input type="number" class="form-control" id="duration_hours" name="duration_hours"
+                                   value="{{ form_data.duration_hours }}" min="1" max="168" required placeholder="1 to 168 hours">
+                            <div class="form-text">Between 1 hour and 168 hours (7 days).</div>
+                            <div class="invalid-feedback">Duration must be between 1 and 168 hours.</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{{ url_for('auctions.list_auctions') }}" class="btn btn-outline-secondary btn-soft-outline">Cancel</a>
+                        <button type="submit" class="btn btn-gradient-bid px-4">Submit for Approval</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

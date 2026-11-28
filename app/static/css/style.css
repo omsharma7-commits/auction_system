@@ -1,0 +1,432 @@
+/* AuctionHub — Modern Vibrant UI Theme (Purple, Blue & Orange) */
+
+:root {
+    --ah-purple: #6d28d9;
+    --ah-purple-light: #8b5cf6;
+    --ah-blue: #2563eb;
+    --ah-sky: #0ea5e9;
+    --ah-orange: #f97316;
+    --ah-pink: #ec4899;
+    --ah-dark: #1e1b4b;
+    --ah-surface: rgba(255, 255, 255, 0.94);
+}
+
+body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(135deg, #f3e8ff 0%, #e0f2fe 48%, #ffedd5 100%);
+    background-attachment: fixed;
+    color: #1e293b;
+}
+
+/* Vibrant Gradient Navbar */
+.navbar-gradient {
+    background: linear-gradient(90deg, #4c1d95 0%, #2563eb 62%, #ea580c 100%);
+    box-shadow: 0 4px 20px rgba(76, 29, 149, 0.25);
+}
+
+.navbar-gradient .navbar-brand {
+    letter-spacing: -0.02em;
+    font-size: 1.35rem;
+}
+
+.navbar-gradient .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 500;
+    border-radius: 999px;
+    padding: 0.42rem 0.95rem !important;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.navbar-gradient .nav-link:hover,
+.navbar-gradient .nav-link:focus {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.btn-nav-cta {
+    background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+    color: #ffffff !important;
+    border: none;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.42rem 1.1rem;
+    box-shadow: 0 3px 10px rgba(249, 115, 22, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(249, 115, 22, 0.45);
+}
+
+/* Hero Banner on Auction List */
+.hero-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #5b21b6 0%, #2563eb 55%, #f97316 100%);
+    border-radius: 1.5rem;
+    padding: 2.5rem 2rem;
+    color: #ffffff;
+    box-shadow: 0 18px 40px rgba(37, 99, 235, 0.22);
+}
+
+.hero-banner::before,
+.hero-banner::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+}
+
+.hero-banner::before {
+    width: 260px;
+    height: 260px;
+    top: -90px;
+    right: -60px;
+}
+
+.hero-banner::after {
+    width: 180px;
+    height: 180px;
+    bottom: -70px;
+    left: 25%;
+}
+
+.hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(6px);
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* Glass / Elevated Surfaces */
+.glass-card {
+    background: var(--ah-surface);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 30px rgba(30, 27, 75, 0.08);
+}
+
+.filter-bar-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 1.15rem;
+    box-shadow: 0 10px 28px rgba(30, 27, 75, 0.08);
+}
+
+/* Auction Cards */
+.auction-card {
+    background: #ffffff;
+    border: 1px solid rgba(109, 40, 217, 0.08);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(30, 27, 75, 0.07);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.auction-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 38px rgba(109, 40, 217, 0.16);
+}
+
+.auction-card-strip {
+    height: 6px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--ah-purple), var(--ah-blue), var(--ah-orange));
+}
+
+.price-highlight {
+    background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%);
+    border: 1px solid rgba(37, 99, 235, 0.12);
+    border-radius: 0.85rem;
+    padding: 0.65rem 0.9rem;
+}
+
+/* Gradient Buttons */
+.btn-gradient-primary {
+    background: linear-gradient(135deg, #6d28d9 0%, #2563eb 100%);
+    color: #ffffff;
+    border: none;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 14px rgba(109, 40, 217, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-gradient-primary:hover,
+.btn-gradient-primary:focus {
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+}
+
+.btn-gradient-bid {
+    background: linear-gradient(135deg, #7c3aed 0%, #2563eb 55%, #f97316 100%);
+    color: #ffffff;
+    border: none;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-gradient-bid:hover,
+.btn-gradient-bid:focus {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(249, 115, 22, 0.35);
+}
+
+.btn-gradient-orange {
+    background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+    color: #ffffff;
+    border: none;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 14px rgba(234, 88, 12, 0.28);
+}
+
+.btn-gradient-orange:hover {
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(234, 88, 12, 0.38);
+}
+
+.btn-soft-outline {
+    border-radius: 0.75rem;
+    font-weight: 600;
+}
+
+/* Category Badges (unique vibrant color per category) */
+.badge-cat {
+    font-weight: 600;
+    padding: 0.42em 0.85em;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    letter-spacing: 0.01em;
+}
+
+.badge-cat-electronics {
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #ffffff;
+}
+
+.badge-cat-books {
+    background: linear-gradient(135deg, #d97706, #f59e0b);
+    color: #ffffff;
+}
+
+.badge-cat-art {
+    background: linear-gradient(135deg, #db2777, #ec4899);
+    color: #ffffff;
+}
+
+.badge-cat-fashion {
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    color: #ffffff;
+}
+
+.badge-cat-home {
+    background: linear-gradient(135deg, #0d9488, #14b8a6);
+    color: #ffffff;
+}
+
+.badge-cat-other {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #ffffff;
+}
+
+/* Status Badges (Green = Live/Approved/Active/Winning, Red = Ended/Rejected/Inactive, Orange = Pending/Outbid) */
+.badge-status {
+    font-weight: 600;
+    padding: 0.42em 0.85em;
+    border-radius: 999px;
+    font-size: 0.75rem;
+}
+
+.badge-status-live,
+.badge-status-approved,
+.badge-status-active,
+.badge-status-winning {
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
+}
+
+.badge-status-ended,
+.badge-status-rejected,
+.badge-status-inactive {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25);
+}
+
+.badge-status-pending,
+.badge-status-outbid {
+    background: linear-gradient(135deg, #ea580c, #f97316);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(234, 88, 12, 0.25);
+}
+
+/* Auth Gradient Backdrop */
+.auth-wrapper {
+    background: linear-gradient(135deg, #4c1d95 0%, #2563eb 52%, #f97316 100%);
+    border-radius: 1.5rem;
+    padding: 2.75rem 1.25rem;
+    box-shadow: 0 20px 45px rgba(76, 29, 149, 0.22);
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.97);
+    border: none;
+    border-radius: 1.35rem;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+}
+
+.auth-icon-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #6d28d9, #2563eb, #f97316);
+    color: #ffffff;
+    font-size: 1.4rem;
+    box-shadow: 0 8px 20px rgba(109, 40, 217, 0.28);
+}
+
+/* Admin Gradient Stat Cards */
+.stat-card {
+    border: none;
+    border-radius: 1.2rem;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 34px rgba(15, 23, 42, 0.2);
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    top: -30px;
+    right: -30px;
+}
+
+.stat-card-purple {
+    background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
+}
+
+.stat-card-orange {
+    background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%);
+}
+
+.stat-card-green {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+}
+
+.stat-card-blue {
+    background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+}
+
+/* Modern Tables */
+.table-modern thead th {
+    background: linear-gradient(90deg, #f5f3ff 0%, #eff6ff 100%);
+    color: #312e81;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 2px solid rgba(109, 40, 217, 0.12);
+    padding: 0.9rem 1rem;
+}
+
+.table-modern tbody td {
+    padding: 0.9rem 1rem;
+    border-color: rgba(148, 163, 184, 0.18);
+}
+
+.table-modern tbody tr:hover {
+    background-color: rgba(237, 233, 254, 0.35);
+}
+
+/* Styled Flash Alerts */
+.flash-alert {
+    border: none;
+    border-left: 5px solid currentColor;
+    border-radius: 0.9rem;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    font-weight: 500;
+}
+
+/* Countdown */
+.countdown-timer {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Pagination */
+.pagination .page-link {
+    border-radius: 0.6rem;
+    margin: 0 0.2rem;
+    border: none;
+    color: var(--ah-purple);
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, #6d28d9, #2563eb);
+    color: #ffffff;
+}
+
+/* Stylish Footer */
+.footer-stylish {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e3a8a 100%);
+    color: rgba(255, 255, 255, 0.85);
+    border-top: 3px solid var(--ah-orange);
+}
+
+.footer-stylish a {
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.footer-stylish a:hover {
+    color: #fb923c;
+}
+
+@media (max-width: 576px) {
+    .hero-banner {
+        padding: 1.75rem 1.25rem;
+        border-radius: 1.15rem;
+    }
+
+    .auth-wrapper {
+        padding: 1.5rem 0.75rem;
+        border-radius: 1.15rem;
+    }
+
+    .display-6 {
+        font-size: 1.65rem;
+    }
+}

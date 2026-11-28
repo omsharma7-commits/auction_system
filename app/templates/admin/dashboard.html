@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h1 class="h3 fw-bold mb-1"><i class="bi bi-speedometer2 text-primary me-2"></i>Admin Dashboard</h1>
+        <p class="text-muted small mb-0">System overview, pending approvals, and user management.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('admin.pending_auctions') }}" class="btn btn-gradient-primary btn-sm px-3">
+            <i class="bi bi-hourglass-split me-1"></i>Review Pending
+        </a>
+        <a href="{{ url_for('admin.users') }}" class="btn btn-gradient-orange btn-sm px-3">
+            <i class="bi bi-people-fill me-1"></i>Manage Users
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card stat-card-purple h-100">
+            <div class="card-body position-relative" style="z-index:1;">
+                <div class="small opacity-75 fw-semibold"><i class="bi bi-people me-1"></i>Total Users</div>
+                <div class="display-5 fw-bold mt-1">{{ stats.total_users }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card stat-card-orange h-100">
+            <div class="card-body position-relative" style="z-index:1;">
+                <div class="small opacity-75 fw-semibold"><i class="bi bi-hourglass-split me-1"></i>Pending Auctions</div>
+                <div class="display-5 fw-bold mt-1">{{ stats.pending_auctions }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card stat-card-green h-100">
+            <div class="card-body position-relative" style="z-index:1;">
+                <div class="small opacity-75 fw-semibold"><i class="bi bi-broadcast me-1"></i>Active Auctions</div>
+                <div class="display-5 fw-bold mt-1">{{ stats.active_auctions }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card stat-card-blue h-100">
+            <div class="card-body position-relative" style="z-index:1;">
+                <div class="small opacity-75 fw-semibold"><i class="bi bi-cash-coin me-1"></i>Total Bids</div>
+                <div class="display-5 fw-bold mt-1">{{ stats.total_bids }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card glass-card overflow-hidden">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+        <span class="fw-bold"><i class="bi bi-hourglass-split text-warning me-2"></i>Recent Pending Auctions</span>
+        <a href="{{ url_for('admin.pending_auctions') }}" class="btn btn-sm btn-outline-primary btn-soft-outline">View All</a>
+    </div>
+    <div class="card-body p-0">
+        {% if recent_pending %}
+            <div class="table-responsive">
+                <table class="table table-modern align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Item Name</th>
+                            <th>Seller</th>
+                            <th>Category</th>
+                            <th>Starting Price</th>
+                            <th>Duration</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for auction in recent_pending %}
+                            <tr>
+                                <td class="fw-semibold">{{ auction.item_name }}</td>
+                                <td>{{ auction.seller.username }}</td>
+                                <td><span class="badge badge-cat badge-cat-{{ auction.category|lower }}">{{ auction.category }}</span></td>
+                                <td class="fw-semibold">₹{{ "%.2f"|format(auction.starting_price) }}</td>
+                                <td>{{ auction.duration_hours }} hrs</td>
+                                <td class="text-end">
+                                    <a href="{{ url_for('admin.review_auction', auction_id=auction.auction_id) }}" class="btn btn-sm btn-gradient-primary px-3">Review</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted p-4 mb-0 text-center">No auctions awaiting approval.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

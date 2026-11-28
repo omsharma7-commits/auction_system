@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-3">
+    <a href="{{ url_for('auctions.auction_detail', auction_id=auction.auction_id) }}" class="btn btn-light btn-sm rounded-pill shadow-sm px-3 fw-semibold text-primary">
+        <i class="bi bi-arrow-left me-1"></i>Back to Auction Details
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card glass-card overflow-hidden">
+            <div class="auction-card-strip"></div>
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge badge-cat badge-cat-{{ auction.category|lower }}">{{ auction.category }}</span>
+                    {% if auction.auction_status == 'ended' %}
+                        <span class="badge badge-status badge-status-ended">Ended</span>
+                    {% elif auction.auction_status == 'approved' %}
+                        <span class="badge badge-status badge-status-live">Live</span>
+                    {% else %}
+                        <span class="badge badge-status badge-status-pending">{{ auction.auction_status|capitalize }}</span>
+                    {% endif %}
+                </div>
+
+                <h1 class="h3 fw-bold mb-2">{{ auction.item_name }}</h1>
+                <p class="text-muted mb-4">{{ auction.description }}</p>
+
+                {% if auction.auction_status == 'ended' %}
+                    <div class="p-4 rounded-4 border" style="background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 55%, #fff7ed 100%);">
+                        <h2 class="h5 fw-bold mb-3 d-flex align-items-center gap-2">
+                            <i class="bi bi-trophy-fill text-warning"></i>Final Auction Result
+                        </h2>
+                        {% if auction.highest_bidder %}
+                            <dl class="row mb-0 gy-2">
+                                <dt class="col-sm-4 text-muted">Winner</dt>
+                                <dd class="col-sm-8 fw-bold text-success mb-0">
+                                    {{ auction.highest_bidder.name }} (@{{ auction.highest_bidder.username }})
+                                </dd>
+
+                                <dt class="col-sm-4 text-muted">Winning Amount</dt>
+                                <dd class="col-sm-8 fs-4 fw-bold text-primary mb-0">
+                                    ₹{{ "%.2f"|format(auction.current_highest_bid) }}
+                                </dd>
+
+                                <dt class="col-sm-4 text-muted">Final Status</dt>
+                                <dd class="col-sm-8 mb-0">Sold &mdash; Auction Ended</dd>
+
+                                <dt class="col-sm-4 text-muted">Ended At</dt>
+                                <dd class="col-sm-8 mb-0">{{ auction.end_time.strftime("%Y-%m-%d %H:%M") if auction.end_time else "N/A" }}</dd>
+                            </dl>
+                        {% else %}
+                            <div class="alert alert-secondary flash-alert mb-0">
+                                <strong>No bids</strong> were placed on this auction before it ended.
+                                <div class="small mt-1">Final Status: Unsold (Ended)</div>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% elif auction.auction_status == 'approved' %}
+                    <div class="alert alert-info flash-alert mb-0">
+                        <h2 class="h6 fw-bold mb-1">Auction is still active</h2>
+                        <p class="mb-3 small">Bidding is currently open until {{ auction.end_time.strftime("%Y-%m-%d %H:%M") if auction.end_time else "closing" }}.</p>
+                        <a href="{{ url_for('auctions.auction_detail', auction_id=auction.auction_id) }}" class="btn btn-gradient-bid btn-sm px-3">
+                            Go to Live Auction
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="alert alert-warning flash-alert mb-0">
+                        This auction has not concluded because its current status is <strong>{{ auction.auction_status }}</strong>.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

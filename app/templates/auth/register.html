@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-wrapper my-2">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card auth-card">
+                <div class="card-body p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <div class="auth-icon-badge mb-3">
+                            <i class="bi bi-person-plus-fill"></i>
+                        </div>
+                        <h2 class="h4 fw-bold mb-1">Create an Account</h2>
+                        <p class="text-muted small mb-0">Register to bid on live items and list your own auctions.</p>
+                    </div>
+
+                    <form id="registerForm" method="post" action="{{ url_for('auth.register') }}" novalidate>
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <div class="mb-3">
+                            <label for="name" class="form-label fw-semibold">Full Name</label>
+                            <input type="text" class="form-control" id="name" name="name" value="{{ form_data.name }}" required minlength="2" maxlength="100" placeholder="e.g. Alice Sharma">
+                            <div class="invalid-feedback">Please enter your full name (2-100 characters).</div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label fw-semibold">Email Address</label>
+                                <input type="email" class="form-control" id="email" name="email" value="{{ form_data.email }}" required maxlength="120" placeholder="you@example.com">
+                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label fw-semibold">Phone (10 digits)</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" value="{{ form_data.phone }}" required pattern="\d{10}" maxlength="10" placeholder="9876543210">
+                                <div class="invalid-feedback">Phone number must be exactly 10 digits.</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="username" class="form-label fw-semibold">Username</label>
+                            <input type="text" class="form-control" id="username" name="username" value="{{ form_data.username }}" required pattern="[A-Za-z0-9_]{4,20}" minlength="4" maxlength="20" placeholder="4-20 letters, numbers, or _">
+                            <div class="invalid-feedback">Username must be 4-20 characters (letters, numbers, underscores).</div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="password" class="form-label fw-semibold">Password</label>
+                                <input type="password" class="form-control" id="password" name="password" required minlength="8" placeholder="Min 8 chars, letter + number">
+                                <div class="invalid-feedback">Password must be at least 8 characters with a letter and a number.</div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label for="confirm_password" class="form-label fw-semibold">Confirm Password</label>
+                                <input type="password" class="form-control" id="confirm_password" name="confirm_password" required minlength="8" placeholder="Re-enter password">
+                                <div class="invalid-feedback">Passwords must match.</div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-gradient-bid py-2">Register</button>
+                        </div>
+                    </form>
+
+                    <hr class="my-4">
+                    <p class="text-center small mb-0">
+                        Already have an account? <a href="{{ url_for('auth.login') }}" class="fw-semibold text-decoration-none">Login here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

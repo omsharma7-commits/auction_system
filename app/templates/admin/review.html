@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-3">
+    <a href="{{ url_for('admin.pending_auctions') }}" class="btn btn-light btn-sm rounded-pill shadow-sm px-3 fw-semibold text-primary">
+        <i class="bi bi-arrow-left me-1"></i>Back to Auction Management
+    </a>
+</div>
+
+<div class="card glass-card overflow-hidden">
+    <div class="auction-card-strip"></div>
+    <div class="card-body p-4 p-md-5">
+        <div class="d-flex justify-content-between align-items-start mb-3 gap-2 flex-wrap">
+            <div>
+                <span class="badge badge-cat badge-cat-{{ auction.category|lower }} mb-2">{{ auction.category }}</span>
+                <h1 class="h3 fw-bold mb-1">{{ auction.item_name }}</h1>
+            </div>
+            {% if auction.auction_status == 'pending' %}
+                <span class="badge badge-status badge-status-pending fs-6 py-2 px-3">Pending Review</span>
+            {% elif auction.auction_status == 'approved' %}
+                <span class="badge badge-status badge-status-approved fs-6 py-2 px-3">Approved</span>
+            {% elif auction.auction_status == 'rejected' %}
+                <span class="badge badge-status badge-status-rejected fs-6 py-2 px-3">Rejected</span>
+            {% else %}
+                <span class="badge badge-status badge-status-ended fs-6 py-2 px-3">Ended</span>
+            {% endif %}
+        </div>
+
+        <p class="text-muted mb-4">{{ auction.description }}</p>
+
+        <div class="p-3 rounded-4 bg-light border mb-4">
+            <dl class="row small mb-0 gy-2">
+                <dt class="col-sm-3 text-muted">Seller</dt>
+                <dd class="col-sm-9 fw-semibold mb-0">{{ auction.seller.name }} ({{ auction.seller.username }} &mdash; {{ auction.seller.email }})</dd>
+
+                <dt class="col-sm-3 text-muted">Starting Price</dt>
+                <dd class="col-sm-9 fw-bold text-primary mb-0">₹{{ "%.2f"|format(auction.starting_price) }}</dd>
+
+                <dt class="col-sm-3 text-muted">Duration</dt>
+                <dd class="col-sm-9 mb-0">{{ auction.duration_hours }} hours</dd>
+
+                <dt class="col-sm-3 text-muted">Start Time</dt>
+                <dd class="col-sm-9 mb-0">{{ auction.start_time.strftime("%Y-%m-%d %H:%M") if auction.start_time else "Set upon approval" }}</dd>
+
+                <dt class="col-sm-3 text-muted">End Time</dt>
+                <dd class="col-sm-9 mb-0">{{ auction.end_time.strftime("%Y-%m-%d %H:%M") if auction.end_time else "Set upon approval" }}</dd>
+            </dl>
+        </div>
+
+        {% if auction.auction_status == 'pending' %}
+            <div class="d-flex gap-2 flex-wrap">
+                <form method="post" action="{{ url_for('admin.auction_decision', auction_id=auction.auction_id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="decision" value="approve">
+                    <button type="submit" class="btn btn-success btn-lg px-4 rounded-3 fw-semibold shadow-sm"
+                            data-confirm="Approve this auction and publish it live?">
+                        <i class="bi bi-check-circle-fill me-1"></i>Approve Auction
+                    </button>
+                </form>
+
+                <form method="post" action="{{ url_for('admin.auction_decision', auction_id=auction.auction_id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="decision" value="reject">
+                    <button type="submit" class="btn btn-danger btn-lg px-4 rounded-3 fw-semibold shadow-sm"
+                            data-confirm="Reject this auction? This cannot be undone.">
+                        <i class="bi bi-x-circle-fill me-1"></i>Reject Auction
+                    </button>
+                </form>
+            </div>
+        {% else %}
+            <div class="alert alert-info flash-alert mb-0">
+                This auction has already been marked as <strong>{{ auction.auction_status }}</strong>.
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

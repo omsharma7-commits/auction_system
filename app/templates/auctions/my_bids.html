@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h1 class="h3 fw-bold mb-1">My Bids &amp; Listings</h1>
+        <p class="text-muted small mb-0">Track bids you placed and auctions you submitted.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('auctions.list_auctions') }}" class="btn btn-outline-primary btn-soft-outline btn-sm">Browse Auctions</a>
+        <a href="{{ url_for('auctions.create_auction') }}" class="btn btn-gradient-bid btn-sm px-3">
+            <i class="bi bi-plus-lg me-1"></i>Create Auction
+        </a>
+    </div>
+</div>
+
+<div class="card glass-card overflow-hidden mb-5">
+    <div class="card-header bg-white fw-bold py-3">
+        <i class="bi bi-cash-coin text-primary me-2"></i>My Bids
+    </div>
+    <div class="card-body p-0">
+        {% if bids %}
+            <div class="table-responsive">
+                <table class="table table-modern align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>My Bid</th>
+                            <th>Current Highest</th>
+                            <th>Bid Time</th>
+                            <th>Auction Status</th>
+                            <th>Standing</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for bid in bids %}
+                            {% set is_winning = (bid.auction.highest_bidder_id == current_user.user_id and bid.bid_amount == bid.auction.current_highest_bid) %}
+                            <tr>
+                                <td class="fw-semibold">
+                                    <a href="{{ url_for('auctions.auction_detail', auction_id=bid.auction_id) }}" class="text-decoration-none">
+                                        {{ bid.auction.item_name }}
+                                    </a>
+                                </td>
+                                <td class="fw-semibold">₹{{ "%.2f"|format(bid.bid_amount) }}</td>
+                                <td class="fw-bold text-primary">₹{{ "%.2f"|format(bid.auction.current_highest_bid) }}</td>
+                                <td class="small text-muted">{{ bid.bid_time.strftime("%Y-%m-%d %H:%M") }}</td>
+                                <td>
+                                    {% if bid.auction.auction_status == 'approved' %}
+                                        <span class="badge badge-status badge-status-live">Live</span>
+                                    {% elif bid.auction.auction_status == 'ended' %}
+                                        <span class="badge badge-status badge-status-ended">Ended</span>
+                                    {% elif bid.auction.auction_status == 'pending' %}
+                                        <span class="badge badge-status badge-status-pending">Pending</span>
+                                    {% else %}
+                                        <span class="badge badge-status badge-status-rejected">{{ bid.auction.auction_status|capitalize }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if is_winning %}
+                                        <span class="badge badge-status badge-status-winning">Winning</span>
+                                    {% else %}
+                                        <span class="badge badge-status badge-status-outbid">Outbid</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    <div class="d-inline-flex gap-1">
+                                        <a href="{{ url_for('auctions.auction_detail', auction_id=bid.auction_id) }}" class="btn btn-sm btn-outline-primary btn-soft-outline">
+                                            View
+                                        </a>
+                                        {% if bid.auction.auction_status == 'ended' %}
+                                            <a href="{{ url_for('auctions.auction_result', auction_id=bid.auction_id) }}" class="btn btn-sm btn-gradient-orange">
+                                                View Result
+                                            </a>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-4">
+                <p class="text-muted mb-2">You have not placed any bids yet.</p>
+                <a href="{{ url_for('auctions.list_auctions') }}" class="btn btn-gradient-primary btn-sm">Browse Auctions</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div id="my-listings" class="card glass-card overflow-hidden">
+    <div class="card-header bg-white fw-bold py-3">
+        <i class="bi bi-box-seam text-warning me-2"></i>My Listings
+    </div>
+    <div class="card-body p-0">
+        {% if my_listings %}
+            <div class="table-responsive">
+                <table class="table table-modern align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Category</th>
+                            <th>Starting Price</th>
+                            <th>Current Highest</th>
+                            <th>Duration</th>
+                            <th>Status</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in my_listings %}
+                            <tr>
+                                <td class="fw-semibold">{{ item.item_name }}</td>
+                                <td><span class="badge badge-cat badge-cat-{{ item.category|lower }}">{{ item.category }}</span></td>
+                                <td>₹{{ "%.2f"|format(item.starting_price) }}</td>
+                                <td class="fw-bold text-primary">₹{{ "%.2f"|format(item.current_highest_bid) }}</td>
+                                <td>{{ item.duration_hours }} hrs</td>
+                                <td>
+                                    {% if item.auction_status == 'pending' %}
+                                        <span class="badge badge-status badge-status-pending">Pending</span>
+                                    {% elif item.auction_status == 'approved' %}
+                                        <span class="badge badge-status badge-status-live">Approved</span>
+                                    {% elif item.auction_status == 'rejected' %}
+                                        <span class="badge badge-status badge-status-rejected">Rejected</span>
+                                    {% else %}
+                                        <span class="badge badge-status badge-status-ended">Ended</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    <a href="{{ url_for('auctions.auction_detail', auction_id=item.auction_id) }}" class="btn btn-sm btn-outline-primary btn-soft-outline">
+                                        View
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-4">
+                <p class="text-muted mb-2">You have not submitted any auctions yet.</p>
+                <a href="{{ url_for('auctions.create_auction') }}" class="btn btn-gradient-bid btn-sm">Create Auction</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

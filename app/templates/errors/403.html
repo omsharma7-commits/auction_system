@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center py-5">
+    <div class="auth-icon-badge mb-3" style="background: linear-gradient(135deg, #dc2626, #f97316);">
+        <i class="bi bi-shield-lock-fill"></i>
+    </div>
+    <h1 class="display-5 fw-bold mb-2" style="background: linear-gradient(135deg, #dc2626, #f97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">403</h1>
+    <h2 class="h4 fw-bold mb-3">Access Forbidden</h2>
+    <p class="text-muted mb-4">You do not have permission to view this page.</p>
+    <a href="{{ url_for('auctions.list_auctions') }}" class="btn btn-gradient-primary px-4">Return to Auctions</a>
+</div>
+{% endblock %}

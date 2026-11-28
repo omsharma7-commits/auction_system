@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-3">
+    <a href="{{ url_for('admin.users') }}" class="btn btn-light btn-sm rounded-pill shadow-sm px-3 fw-semibold text-primary">
+        <i class="bi bi-arrow-left me-1"></i>Back to Users
+    </a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card glass-card h-100 overflow-hidden">
+            <div class="auction-card-strip"></div>
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h1 class="h4 fw-bold mb-1">{{ user.name }}</h1>
+                        <span class="text-muted small">@{{ user.username }}</span>
+                    </div>
+                    {% if user.account_status == 'active' %}
+                        <span class="badge badge-status badge-status-active fs-6 py-2 px-3">Active</span>
+                    {% else %}
+                        <span class="badge badge-status badge-status-inactive fs-6 py-2 px-3">Inactive</span>
+                    {% endif %}
+                </div>
+
+                <div class="p-3 rounded-4 bg-light border mb-4">
+                    <dl class="row small mb-0 gy-2">
+                        <dt class="col-sm-4 text-muted">User ID</dt>
+                        <dd class="col-sm-8 mb-0">{{ user.user_id }}</dd>
+
+                        <dt class="col-sm-4 text-muted">Email</dt>
+                        <dd class="col-sm-8 mb-0">{{ user.email }}</dd>
+
+                        <dt class="col-sm-4 text-muted">Phone</dt>
+                        <dd class="col-sm-8 mb-0">{{ user.phone }}</dd>
+
+                        <dt class="col-sm-4 text-muted">Role</dt>
+                        <dd class="col-sm-8 mb-0">
+                            {% if user.role == 'admin' %}
+                                <span class="badge badge-status badge-status-pending">Admin</span>
+                            {% else %}
+                                <span class="badge bg-light text-dark border fw-semibold" style="font-size:.75rem;">User</span>
+                            {% endif %}
+                        </dd>
+
+                        <dt class="col-sm-4 text-muted">Joined</dt>
+                        <dd class="col-sm-8 mb-0">{{ user.created_at.strftime("%Y-%m-%d %H:%M") }}</dd>
+                    </dl>
+                </div>
+
+                {% if user.user_id != current_user.user_id %}
+                    <form method="post" action="{{ url_for('admin.toggle_user_status', user_id=user.user_id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="next" value="detail">
+                        {% if user.account_status == 'active' %}
+                            <button type="submit" class="btn btn-danger rounded-3 fw-semibold px-4 shadow-sm"
+                                    data-confirm="Deactivate user {{ user.username }}?">
+                                <i class="bi bi-person-x-fill me-1"></i>Deactivate User
+                            </button>
+                        {% else %}
+                            <button type="submit" class="btn btn-success rounded-3 fw-semibold px-4 shadow-sm"
+                                    data-confirm="Activate user {{ user.username }}?">
+                                <i class="bi bi-person-check-fill me-1"></i>Activate User
+                            </button>
+                        {% endif %}
+                    </form>
+                {% else %}
+                    <div class="alert alert-secondary flash-alert small mb-0">You cannot deactivate your own admin account.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="row g-3">
+            <div class="col-6">
+                <div class="card stat-card stat-card-blue">
+                    <div class="card-body position-relative" style="z-index:1;">
+                        <div class="small opacity-75 fw-semibold"><i class="bi bi-cash-coin me-1"></i>Bids Placed</div>
+                        <div class="display-5 fw-bold mt-1">{{ bids_count }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="card stat-card stat-card-purple">
+                    <div class="card-body position-relative" style="z-index:1;">
+                        <div class="small opacity-75 fw-semibold"><i class="bi bi-box-seam me-1"></i>Auctions Listed</div>
+                        <div class="display-5 fw-bold mt-1">{{ auctions_count }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

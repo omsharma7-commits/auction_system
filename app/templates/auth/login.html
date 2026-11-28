@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-wrapper my-2">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+            <div class="card auth-card">
+                <div class="card-body p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <div class="auth-icon-badge mb-3">
+                            <i class="bi bi-box-arrow-in-right"></i>
+                        </div>
+                        <h2 class="h4 fw-bold mb-1">Welcome Back</h2>
+                        <p class="text-muted small mb-0">Log in with your username or email address.</p>
+                    </div>
+
+                    <form id="loginForm" method="post" action="{{ url_for('auth.login', next=request.args.get('next')) }}" novalidate>
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <div class="mb-3">
+                            <label for="identifier" class="form-label fw-semibold">Username or Email</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+                                <input type="text" class="form-control" id="identifier" name="identifier" value="{{ identifier }}" required placeholder="Enter username or email">
+                                <div class="invalid-feedback">Please enter your username or email.</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-semibold">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control" id="password" name="password" required placeholder="Enter password">
+                                <div class="invalid-feedback">Please enter your password.</div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-gradient-primary py-2">Login</button>
+                        </div>
+                    </form>
+
+                    <hr class="my-4">
+                    <p class="text-center small mb-0">
+                        New to AuctionHub? <a href="{{ url_for('auth.register') }}" class="fw-semibold text-decoration-none">Create an account</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

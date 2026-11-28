@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero-banner mb-4">
+    <div class="row align-items-center gy-3 position-relative" style="z-index: 1;">
+        <div class="col-lg-8">
+            <span class="hero-pill mb-2">
+                <i class="bi bi-lightning-charge-fill text-warning"></i>
+                {{ "Completed Marketplace" if show == "ended" else "Real-Time Online Bidding" }}
+            </span>
+            <h1 class="display-6 fw-bold mb-2">
+                {{ "Ended Auctions" if show == "ended" else "Live Auctions" }}
+            </h1>
+            <p class="mb-0 opacity-90">
+                {{ "Browse completed auctions, inspect winning bids, and view final outcomes." if show == "ended" else "Discover curated approved listings across Electronics, Books, Art, Fashion, Home, and more." }}
+            </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <div class="btn-group bg-white bg-opacity-25 p-1 rounded-pill" role="group" aria-label="Auction status tabs">
+                <a href="{{ url_for('auctions.list_auctions', q=q, category=selected_category, show='active') }}"
+                   class="btn btn-sm rounded-pill px-3 fw-semibold {{ 'btn-light text-primary' if show == 'active' else 'text-white' }}">
+                    <i class="bi bi-broadcast me-1"></i>Active Auctions
+                </a>
+                <a href="{{ url_for('auctions.list_auctions', q=q, category=selected_category, show='ended') }}"
+                   class="btn btn-sm rounded-pill px-3 fw-semibold {{ 'btn-light text-primary' if show == 'ended' else 'text-white' }}">
+                    <i class="bi bi-flag-fill me-1"></i>Ended Auctions
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<form method="get" action="{{ url_for('auctions.list_auctions') }}" class="filter-bar-card mb-4">
+    <div class="card-body p-3 p-md-4">
+        <input type="hidden" name="show" value="{{ show }}">
+        <div class="row g-2 align-items-center">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0 text-primary"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control border-start-0" name="q" value="{{ q }}" maxlength="100"
+                           placeholder="Search by item name or description...">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <select name="category" class="form-select">
+                    <option value="">All Categories</option>
+                    {% for cat in categories %}
+                        <option value="{{ cat }}" {{ 'selected' if selected_category == cat else '' }}>{{ cat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-gradient-primary">Search</button>
+            </div>
+        </div>
+        {% if q or selected_category %}
+            <div class="mt-2 small">
+                <a href="{{ url_for('auctions.list_auctions', show=show) }}" class="text-decoration-none fw-semibold">
+                    <i class="bi bi-x-circle me-1"></i>Clear filters
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</form>
+
+{% if auctions %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for auction in auctions %}
+            <div class="col">
+                <div class="card h-100 auction-card">
+                    <div class="auction-card-strip"></div>
+                    <div class="card-body d-flex flex-column p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3 gap-2">
+                            <span class="badge badge-cat badge-cat-{{ auction.category|lower }}">{{ auction.category }}</span>
+                            {% if auction.auction_status == 'ended' %}
+                                <span class="badge badge-status badge-status-ended">Ended</span>
+                            {% else %}
+                                <span class="badge badge-status badge-status-live">Live</span>
+                            {% endif %}
+                        </div>
+                        <h5 class="card-title fw-bold mb-2 text-dark">{{ auction.item_name }}</h5>
+                        <p class="card-text text-muted small flex-grow-1 mb-3">
+                            {{ auction.description[:110] }}{{ "..." if auction.description|length > 110 else "" }}
+                        </p>
+                        <div class="price-highlight d-flex justify-content-between align-items-center mb-2">
+                            <span class="small text-muted fw-semibold">Current Bid</span>
+                            <span class="fs-5 fw-bold text-primary">₹{{ "%.2f"|format(auction.current_highest_bid) }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-3 small px-1">
+                            <span class="text-muted"><i class="bi bi-clock me-1"></i>Time Left</span>
+                            {% if auction.auction_status == 'ended' %}
+                                <span class="text-danger fw-semibold">Ended</span>
+                            {% else %}
+                                <span class="countdown-timer text-success fw-semibold"
+                                      data-end-time="{{ auction.end_time.isoformat() }}"
+                                      data-server-now="{{ now.isoformat() }}">
+                                    Calculating...
+                                </span>
+                            {% endif %}
+                        </div>
+                        <div class="d-grid gap-2 mt-auto">
+                            {% if auction.auction_status == 'ended' %}
+                                <a href="{{ url_for('auctions.auction_result', auction_id=auction.auction_id) }}" class="btn btn-gradient-orange btn-sm py-2">
+                                    <i class="bi bi-trophy-fill me-1"></i>View Result
+                                </a>
+                                <a href="{{ url_for('auctions.auction_detail', auction_id=auction.auction_id) }}" class="btn btn-outline-secondary btn-soft-outline btn-sm">
+                                    View Details
+                                </a>
+                            {% else %}
+                                <a href="{{ url_for('auctions.auction_detail', auction_id=auction.auction_id) }}" class="btn btn-gradient-bid btn-sm py-2">
+                                    <i class="bi bi-hammer me-1"></i>Place Bid
+                                </a>
+                                <a href="{{ url_for('auctions.auction_detail', auction_id=auction.auction_id) }}" class="btn btn-outline-primary btn-soft-outline btn-sm">
+                                    View Details
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if pagination.pages > 1 %}
+        <nav aria-label="Auction pagination" class="mt-4">
+            <ul class="pagination justify-content-center">
+                <li class="page-item {{ 'disabled' if not pagination.has_prev else '' }}">
+                    <a class="page-link" href="{{ url_for('auctions.list_auctions', page=pagination.prev_num, q=q, category=selected_category, show=show) if pagination.has_prev else '#' }}">Previous</a>
+                </li>
+                {% for p in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+                    {% if p %}
+                        <li class="page-item {{ 'active' if p == pagination.page else '' }}">
+                            <a class="page-link" href="{{ url_for('auctions.list_auctions', page=p, q=q, category=selected_category, show=show) }}">{{ p }}</a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+                    {% endif %}
+                {% endfor %}
+                <li class="page-item {{ 'disabled' if not pagination.has_next else '' }}">
+                    <a class="page-link" href="{{ url_for('auctions.list_auctions', page=pagination.next_num, q=q, category=selected_category, show=show) if pagination.has_next else '#' }}">Next</a>
+                </li>
+            </ul>
+        </nav>
+    {% endif %}
+{% else %}
+    <div class="glass-card text-center py-5">
+        <div class="card-body">
+            <div class="auth-icon-badge mb-3"><i class="bi bi-search"></i></div>
+            <h3 class="h5 fw-bold mb-2">No auctions found</h3>
+            <p class="text-muted mb-3">Try adjusting your search keyword or category filter.</p>
+            {% if q or selected_category %}
+                <a href="{{ url_for('auctions.list_auctions', show=show) }}" class="btn btn-gradient-primary btn-sm px-4">Reset Filters</a>
+            {% endif %}
+        </div>
+    </div>
+{% endif %}
+{% endblock %}
