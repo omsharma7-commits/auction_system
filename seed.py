@@ -1,3 +1,4 @@
+import certifi
 from datetime import datetime, timedelta
 from decimal import Decimal
 import os
@@ -24,6 +25,8 @@ def ensure_database_exists():
         port=parsed.port or 3306,
         user=parsed.username or "root",
         password=parsed.password or "",
+        ssl={"ca": certifi.where()},
+        connect_timeout=10,
     )
     try:
         with conn.cursor() as cursor:
